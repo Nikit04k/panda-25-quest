@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Архив ВК-2015 // Операция «Панда-25»</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --card: rgba(15, 22, 38, 0.78);
+      --card-border: rgba(116, 152, 255, 0.18);
+      --vk: #4a76a8;
+      --vk-bright: #60a5fa;
+      --accent: #ff4d8d;
+      --accent-2: #00e5a3;
+      --warn: #ffb020;
+      --danger: #ff5757;
+      --text: #eef3ff;
+      --muted: #8b9cc0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 118, 168, 0.28), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #3b82f6, transparent 70%);
+      top: -100px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #ff4d8d, transparent 70%);
+      bottom: -80px;
+      right: -80px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .orb-1 { animation: floatOrb1 16s ease-in-out infinite alternate; }
+      .orb-2 { animation: floatOrb2 18s ease-in-out infinite alternate; }
+    }
+
+    @keyframes floatOrb1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(60px, 40px) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-50px, -45px) scale(1.1); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 660px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #a6cbff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.12);
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(20, 29, 49, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--vk-bright), var(--accent), var(--accent-2));
+      background-size: 200% 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(255, 77, 141, 0.45);
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      view-transition-name: quest-card;
+    }
+
+    ::view-transition-old(quest-card) {
+      animation: cardOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    ::view-transition-new(quest-card) {
+      animation: cardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(0.985); }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+      .progress-bar { transition: none; }
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.25;
+      outline: none;
+    }
+
+    h1 {
+      font-size: 25px;
+      background: linear-gradient(135deg, #ffffff 30%, #a5c4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 { font-size: 21px; color: #fff; }
+
+    p { margin: 0 0 14px; color: #d5e0f5; }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(8, 12, 22, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--accent-2);
+      font-size: 0.94em;
+    }
+
+    .quote-box {
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--vk-bright);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #c7d5f0;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(116, 152, 255, 0.25);
+      background: rgba(7, 11, 20, 0.85);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--vk-bright);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+
+    button {
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #5294ff, #355cc9);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(59, 102, 196, 0.3);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, filter 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(59, 102, 196, 0.4);
+    }
+    button:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--accent), #c92a67);
+      box-shadow: 0 6px 22px rgba(255, 77, 141, 0.35);
+    }
+    .btn-pink:hover:not(:disabled) {
+      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.48);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(139, 156, 192, 0.25);
+      color: var(--muted);
+      font-size: 13px;
+      padding: 9px 14px;
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: #fff;
+      border-color: var(--vk-bright);
+      background: rgba(96, 165, 250, 0.08);
+      box-shadow: none;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 20px;
+      transition: opacity 0.2s;
+    }
+    .feedback.err { color: var(--danger); }
+    .feedback.ok { color: var(--accent-2); }
+    .feedback.warn { color: var(--warn); }
+
+    .hint-area {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(139, 156, 192, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-text {
+      background: rgba(255, 176, 32, 0.09);
+      border: 1px solid rgba(255, 176, 32, 0.32);
+      color: #ffd996;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Stage 1 special */
+    .clicker-zone {
+      position: relative;
+      height: 210px;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px dashed rgba(96, 165, 250, 0.35);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      overflow: hidden;
+    }
+
+    #jumpBtn {
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hold-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .hold-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #1b243a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hold-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-2);
+    }
+
+    /* Stage 3 fake ending */
+    .fake-card {
+      background: #ffffff;
+      color: #1c1e21;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .fake-card h2 { color: #1c1e21; }
+    .fake-card p { color: #444; }
+    .invisible-secret {
+      color: #ffffff;
+      user-select: text;
+      font-size: 13px;
+      margin-top: 18px;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .invisible-secret::selection {
+      background: #ff4d8d;
+      color: #fff;
+    }
+
+    /* Stage 6 Einstein */
+    .clue-list {
+      padding-left: 18px;
+      margin: 10px 0 16px;
+      color: #d5e0f5;
+      font-size: 14px;
+    }
+    .clue-list li { margin-bottom: 6px; }
+
+    .scratchpad {
+      width: 100%;
+      min-height: 90px;
+      background: #0a0e18;
+      border: 1px solid #2a395c;
+      border-radius: 10px;
+      color: #cfe0ff;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    /* Finale */
+    .postcard-wrap {
+      margin: 16px 0;
+      text-align: center;
+    }
+    .postcard-wrap img {
+      max-width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(255, 77, 141, 0.25);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      background: #0d1322;
+      border: 1px solid #263454;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--accent-2); }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    .footer-reset {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #556585;
+    }
+    .footer-reset a { color: #6c82ad; cursor: pointer; text-decoration: underline; }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 18px; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <canvas id="confetti"></canvas>
+  <div class="container">
+    <div class="topbar">
+      <span class="badge">VK-2015 // ARCHIVE RECOVERY</span>
+      <span id="stageLabel">Инициализация...</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card" id="app"></div>
+
+    <div class="footer-reset">
+      Для Панды от Блонди • <a onclick="resetQuest()">Начать квест заново</a>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'panda_quest_25_state_v1';
+
+    const defaultState = {
+      stage: 0,
+      errors: 0,
+      hintsUsed: 0,
+      startTime: null,
+      endTime: null,
+      lockUntil: 0,
+      stageStartTime: Date.now()
+    };
+
+    let state = loadState();
+    let lockTimerInterval = null;
+    let hintTimerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetQuest() {
+      if (confirm('Точно сбросить весь прогресс квеста?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { ...defaultState };
+        render();
+      }
+    }
+
+    function norm(s) {
+      return (s || '')
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/[,№]/g, ' ')
+        .replace(/\b(ул|улица|д|дом)\b\.?/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function setStage(n) {
+      state.stage = n;
+      state.stageStartTime = Date.now();
+      if (n === 8 && !state.endTime) {
+        state.endTime = Date.now();
+      }
+      saveState();
+
+      const applyUpdate = () => {
+        render();
+        const heading = document.querySelector('#app h1, #app h2');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+        }
+      };
+
+      if (!document.startViewTransition) {
+        applyUpdate();
+        document.querySelector('#app h1, #app h2')?.focus();
+        return;
+      }
+
+      const transition = document.startViewTransition(() => applyUpdate());
+      transition.finished.finally(() => {
+        document.querySelector('#app h1, #app h2')?.focus();
+      });
+    }
+
+    function registerError(feedbackEl, msg) {
+      state.errors += 1;
+      saveState();
+      if (feedbackEl) {
+        feedbackEl.className = 'feedback err';
+        feedbackEl.textContent = msg;
+      }
+    }
+
+    function applyPenalty(btnId, feedbackEl, msg) {
+      state.errors += 1;
+      state.lockUntil = Date.now() + 20000;
+      saveState();
+      startLockCountdown(btnId, feedbackEl, msg);
+    }
+
+    function startLockCountdown(btnId, feedbackEl, baseMsg) {
+      clearInterval(lockTimerInterval);
+      const update = () => {
+        const left = Math.ceil((state.lockUntil - Date.now()) / 1000);
+        const btn = document.getElementById(btnId);
+        if (left > 0) {
+          if (btn) btn.disabled = true;
+          if (feedbackEl) {
+            feedbackEl.className = 'feedback err';
+            feedbackEl.textContent = `${baseMsg} Блокировка на ${left} сек. — подумай головой, а не тыкай наугад!`;
+          }
+        } else {
+          clearInterval(lockTimerInterval);
+          if (btn) btn.disabled = false;
+          if (feedbackEl) feedbackEl.textContent = '';
+        }
+      };
+      update();
+      lockTimerInterval = setInterval(update, 500);
+    }
+
+    function setupHint(hintText, unlockSeconds = 60) {
+      const wrap = document.createElement('div');
+      wrap.className = 'hint-area';
+
+      const btn = document.createElement('button');
+      btn.className = 'btn-ghost';
+      btn.type = 'button';
+
+      const box = document.createElement('div');
+      box.className = 'hint-text';
+      box.textContent = hintText;
+
+      wrap.appendChild(btn);
+      wrap.appendChild(box);
+
+      clearInterval(hintTimerInterval);
+      const tick = () => {
+        const elapsed = Math.floor((Date.now() - state.stageStartTime) / 1000);
+        const left = unlockSeconds - elapsed;
+        if (left > 0) {
+          btn.disabled = true;
+          btn.textContent = `Я сдаюсь, дай подсказку (откроется через ${left} сек.)`;
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Я сдаюсь, дай подсказку (+1 к позору)';
+          clearInterval(hintTimerInterval);
+        }
+      };
+      tick();
+      hintTimerInterval = setInterval(tick, 1000);
+
+      btn.onclick = () => {
+        if (box.style.display !== 'block') {
+          box.style.display = 'block';
+          state.hintsUsed += 1;
+          saveState();
+          btn.style.display = 'none';
+        }
+      };
+
+      return wrap;
+    }
+
+    function render() {
+      clearInterval(lockTimerInterval);
+      clearInterval(hintTimerInterval);
+
+      const app = document.getElementById('app');
+      const progressBar = document.getElementById('progressBar');
+      const stageLabel = document.getElementById('stageLabel');
+
+      const totalStages = 8;
+      const pct = Math.min(100, Math.round((state.stage / totalStages) * 100));
+      progressBar.style.width = pct + '%';
+
+      const labels = [
+        'Вход в систему',
+        'Уровень 1 / 7: Проверка возраста',
+        'Уровень 2 / 7: Архив Telegram',
+        'Уровень 3 / 7: Финал?..',
+        'Уровень 4 / 7: Анаграмма',
+        'Уровень 5 / 7: Координаты',
+        'Уровень 6 / 7: Память 5-го класса',
+        'Уровень 7 / 7: Финальный замок',
+        'ВЗЛОМ ЗАВЕРШЁН 🎉'
+      ];
+      stageLabel.textContent = labels[state.stage] || '';
+
+      app.innerHTML = '';
+
+      if (state.stage === 0) renderIntro(app);
+      else if (state.stage === 1) renderStage1(app);
+      else if (state.stage === 2) renderStage2(app);
+      else if (state.stage === 3) renderStage3Fake(app);
+      else if (state.stage === 4) renderStage4Anagram(app);
+      else if (state.stage === 5) renderStage5Coords(app);
+      else if (state.stage === 6) renderStage6Address(app);
+      else if (state.stage === 7) renderStage7EinsteinAndTroll(app);
+      else if (state.stage === 8) renderFinale(app);
+    }
+
+    // 0. INTRO
+    function renderIntro(app) {
+      app.innerHTML = `
+        <h1>🔐 Взлом архива ВК образца 2015 года</h1>
+        <p>Обнаружена забытая резервная копия аккаунта: <span class="mono">Панда</span>.</p>
+        <div class="quote-box">
+          Статус: <b>ДОСТУП ЗАБЛОКИРОВАН</b>.<br>
+          Внутри спрятано поздравление с 25-летием от <b>Блонди</b>.<br>
+          Система защиты настроена максимально вредно: будут обманки, шифры, координаты и неожиданные проверки.
+        </div>
+        <p>Готова доказать, что в 25 лет мозг ещё работает?</p>
+        <button class="btn-pink" id="startBtn">Начать взлом архива</button>
+      `;
+      document.getElementById('startBtn').onclick = () => {
+        if (!state.startTime) state.startTime = Date.now();
+        setStage(1);
+      };
+    }
+
+    // 1. CLICKER + HOLD TRAP
+    function renderStage1(app) {
+      let clicks = 0;
+      app.innerHTML = `
+        <h2>Уровень 1. Проверка юбилейного возраста</h2>
+        <p>Подтверди, что тебе сегодня исполнилось <b>25</b>. Нажми на кнопку ровно <b>25 раз</b> (по одному клику за каждый год).</p>
+        <div class="clicker-zone" id="clickZone">
+          <button id="jumpBtn" type="button">Клик (0 / 25)</button>
+        </div>
+        <div class="hold-wrap" id="holdWrap">
+          <p style="margin:0;font-size:14px;">Почти! Теперь <b>зажми и держи</b> кнопку ниже <b>3 секунды</b>, чтобы пробить защиту:</p>
+          <button id="holdBtn" class="btn-pink" type="button">Удерживать 3 сек.</button>
+          <div class="hold-bar-bg"><div class="hold-bar" id="holdBar"></div></div>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      `;
+
+      const jumpBtn = document.getElementById('jumpBtn');
+      const fb1 = document.getElementById('fb1');
+      const holdWrap = document.getElementById('holdWrap');
+      const holdBtn = document.getElementById('holdBtn');
+      const holdBar = document.getElementById('holdBar');
+
+      const clickZone = document.getElementById('clickZone');
+      const jumpClicks = new Set([4, 7, 10, 13, 15, 17, 19, 21, 22, 23, 24]);
+      const jumpMsgs = {
+        4: 'Оп! Разминаем пальчики 👀',
+        10: 'Слишком легко кликаешь, лови!',
+        15: 'Полпути! Кнопка решила погулять.',
+        19: 'Осторожно, не промахнись на финише!',
+        22: 'Почти 25... догоняй!',
+        24: 'Последний клик — и не нажми 26-й 😈'
+      };
+
+      let revealTimer = null;
+
+      jumpBtn.onclick = () => {
+        clicks++;
+        if (clicks > 25) {
+          clearTimeout(revealTimer);
+          revealTimer = null;
+          holdWrap.style.display = 'none';
+          clicks = 0;
+          jumpBtn.style.transform = 'translate(0, 0)';
+          registerError(fb1, 'Перебор! Сказано же: 25! Счётчик обнулён 😈');
+          jumpBtn.textContent = 'Клик (0 / 25)';
+          return;
+        }
+
+        if (jumpClicks.has(clicks)) {
+          const maxX = Math.max(20, (clickZone.clientWidth - jumpBtn.offsetWidth) / 2 - 14);
+          const maxY = Math.max(20, (clickZone.clientHeight - jumpBtn.offsetHeight) / 2 - 14);
+          const dx = Math.round((Math.random() * 2 - 1) * maxX);
+          const dy = Math.round((Math.random() * 2 - 1) * maxY);
+          jumpBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+          if (jumpMsgs[clicks]) {
+            fb1.className = 'feedback warn';
+            fb1.textContent = jumpMsgs[clicks];
+          }
+        } else {
+          jumpBtn.style.transform = 'translate(0, 0)';
+          fb1.textContent = '';
+        }
+
+        jumpBtn.textContent = `Клик (${clicks} / 25)`;
+
+        if (clicks === 25) {
+          clearTimeout(revealTimer);
+          revealTimer = setTimeout(() => {
+            if (clicks === 25) {
+              fb1.className = 'feedback ok';
+              fb1.textContent = '25 есть! Теперь второй этап проверки ниже 👇';
+              holdWrap.style.display = 'flex';
+            }
+          }, 2000);
+        }
+      };
+
+      let holdStart = 0;
+      let holdAnim = null;
+
+      const startHold = (e) => {
+        e.preventDefault();
+        if (clicks !== 25) return;
+        holdStart = Date.now();
+        clearInterval(holdAnim);
+        holdAnim = setInterval(() => {
+          const pct = Math.min(100, ((Date.now() - holdStart) / 3000) * 100);
+          holdBar.style.width = pct + '%';
+          if (pct >= 100) {
+            clearInterval(holdAnim);
+            setStage(2);
+          }
+        }, 40);
+      };
+
+      const stopHold = () => {
+        clearInterval(holdAnim);
+        if (parseFloat(holdBar.style.width) < 100) {
+          holdBar.style.width = '0%';
+          fb1.className = 'feedback err';
+          fb1.textContent = 'Рано отпустила! Надо держать полные 3 секунды.';
+        }
+      };
+
+      holdBtn.addEventListener('mousedown', startHold);
+      holdBtn.addEventListener('touchstart', startHold, { passive: false });
+      window.addEventListener('mouseup', stopHold);
+      window.addEventListener('touchend', stopHold);
+    }
+
+    // 2. TELEGRAM DATE
+    function renderStage2(app) {
+      let localTries = 0;
+      app.innerHTML = `
+        <h2>Уровень 2. Потерянный ключ в Telegram</h2>
+        <p>В старом архиве 2015 года пусто, зато в нашем <b>Telegram</b> спрятана дата одной важной встречи.</p>
+        <div class="quote-box">
+          Задание: найди в нашей переписке в Telegram <b>дату встречи</b> и введи её в формате <span class="mono">ДД.ММ.ГГГГ</span>.
+        </div>
+        <div class="input-group">
+          <input type="text" id="ans2" placeholder="Например: 01.01.2025" />
+          <button id="btn2">Проверить</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      `;
+
+      const fb = document.getElementById('fb2');
+      const btn = document.getElementById('btn2');
+      const inp = document.getElementById('ans2');
+
+      if (state.lockUntil > Date.now()) {
+        startLockCountdown('btn2', fb, 'Слишком много ошибок!');
+      }
+
+      btn.onclick = () => {
+        const val = inp.value.trim();
+        if (val === '17.02.2027') {
+          setStage(3);
+        } else {
+          localTries++;
+          if (localTries >= 3) {
+            localTries = 0;
+            applyPenalty('btn2', fb, 'Мимо!');
+          } else {
+            registerError(fb, 'Неверная дата! Ищи внимательнее в Telegram.');
+          }
+        }
+      };
+
+      app.appendChild(setupHint('Открой поиск в нашем чате Telegram и поищи слово "встреча" или дату в будущем (2027 год).', 60));
+    }
+
+    // 3. FAKE ENDING + WHITE TEXT
+    function renderStage3Fake(app) {
+      app.innerHTML = `
+        <div class="fake-card">
+          <h2>🎉 ПОЗДРАВЛЯЕМ! КВЕСТ ПРОЙДЕН!</h2>
+          <p>Панда, с 25-летием! Ты успешно восстановила доступ к аккаунту ВК-2015.</p>
+          <p style="font-size:18px;font-weight:700;margin:18px 0;">Твой подарок: <span style="color:#d93670">НИЧЕГО</span> 🎁</p>
+          <p style="font-size:13px;color:#777;">Можешь закрывать вкладку. Шучу, хорошего дня!</p>
+
+          <div class="invisible-secret">
+            Остановись! Это фейковый финал. Ты правда поверила, что Блонди отпустит тебя за 2 минуты?
+            Чтобы открыть настоящий квест, введи ниже секретное слово: ПАНДА25
+          </div>
+
+          <div class="input-group" style="margin-top:10px;justify-content:center;">
+            <input type="text" id="ans3" placeholder="..." style="background:#f4f6f9;color:#111;border-color:#ddd;" />
+            <button id="btn3" class="btn-pink">ОК</button>
+          </div>
+          <div class="feedback" id="fb3"></div>
+        </div>
+      `;
+
+      document.getElementById('btn3').onclick = () => {
+        const val = document.getElementById('ans3').value.trim().toUpperCase();
+        if (val === 'ПАНДА25') {
+          setStage(4);
+        } else {
+          registerError(document.getElementById('fb3'), 'Ничего не происходит... Может, на белом фоне что-то спрятано?');
+        }
+      };
+
+      app.appendChild(setupHint('Выдели пальцем или мышкой «пустое» белое место под надписью "хорошего дня!" — там белый текст на белом фоне.', 45));
+    }
+
+    // 4. ANAGRAM
+    function renderStage4Anagram(app) {
+      let localTries = 0;
+      app.innerHTML = `
+        <h2>Уровень 4. Шифр архиватора</h2>
+        <p>База данных ВК-2015 повредилась, и три слова перемешались в кашу. Собери из букв название (<b>три слова через пробел</b>):</p>
+        <div class="quote-box" style="text-align:center;font-size:20px;letter-spacing:2px;font-weight:700;color:var(--accent-2);">
+          ЧИКЬЛИМА &nbsp; ШЕКАР &nbsp; ТОВЕВЦ
+        </div>
+        <p style="font-size:13px;color:var(--muted);">Подсказка: Дорамы начинать смотреть опять пора.</p>
+        <div class="input-group">
+          <input type="text" id="ans4" placeholder="Три слова через пробел" />
+          <button id="btn4">Расшифровать</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      `;
+
+      const fb = document.getElementById('fb4');
+      if (state.lockUntil > Date.now()) startLockCountdown('btn4', fb, 'Не угадала!');
+
+      document.getElementById('btn4').onclick = () => {
+        const val = norm(document.getElementById('ans4').value);
+        if (val === 'мальчики краше цветов') {
+          setStage(5);
+        } else {
+          localTries++;
+          if (localTries >= 3) {
+            localTries = 0;
+            applyPenalty('btn4', fb, 'Неверно!');
+          } else {
+            registerError(fb, 'Буквы не сходятся! Проверь ещё раз.');
+          }
+        }
+      };
+
+      app.appendChild(setupHint('Название дорамы, на которую подсадила.', 30));
+    }
+
+    // 5. YANDEX PANORAMAS / COORDS
+    function renderStage5Coords(app) {
+      let localTries = 0;
+      app.innerHTML = `
+        <h2>Уровень 5. Геолокация</h2>
+        <p>Чтобы доказать, что ты не самозванка, найди на карте (Яндекс Карты / Панорамы) точку с координатами:</p>
+        <div class="quote-box" style="text-align:center;">
+          <span class="mono" style="font-size:16px;">59.017537, 54.669965</span>
+        </div>
+        <p>Что это за место? Введи название и номер.</p>
+        <div class="input-group">
+          <input type="text" id="ans5" placeholder="Название места и номер" />
+          <button id="btn5">Проверить</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      `;
+
+      const fb = document.getElementById('fb5');
+      if (state.lockUntil > Date.now()) startLockCountdown('btn5', fb, 'Мимо!');
+
+      document.getElementById('btn5').onclick = () => {
+        const val = norm(document.getElementById('ans5').value);
+        if (val === 'гимназия 3' || val === '3 гимназия' || val === 'гимназия3') {
+          setStage(6);
+        } else {
+          localTries++;
+          if (localTries >= 3) {
+            localTries = 0;
+            applyPenalty('btn5', fb, 'Не то место!');
+          } else {
+            registerError(fb, 'Неверно. Открой Яндекс Карты и вбей координаты!');
+          }
+        }
+      };
+
+      app.appendChild(setupHint('Скопируй "59.017537, 54.669965" прямо в поиск Яндекс Карт. Там находится учебное заведение №3.', 30));
+    }
+
+    // 6. 5TH GRADE ADDRESS
+    function renderStage6Address(app) {
+      let localTries = 0;
+      app.innerHTML = `
+        <h2>Уровень 6. Флешбэк в 5-й класс</h2>
+        <p>Система просит подтвердить самую легендарную локацию из детства.</p>
+        <div class="quote-box">
+          <b>Первая наша история в 5 классе:</b> там было пару одноклассников, Антон и огурец с алкоголем.<br><br>
+          Где это происходило? Введи <b>адрес</b> (улица и номер дома, формат как в примере: <span class="mono">Новокузнецкая 46</span>).
+        </div>
+        <div class="input-group">
+          <input type="text" id="ans6" placeholder="Улица и номер дома" />
+          <button id="btn6">Подтвердить</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      `;
+
+      const fb = document.getElementById('fb6');
+      if (state.lockUntil > Date.now()) startLockCountdown('btn6', fb, 'Память подводит!');
+
+      document.getElementById('btn6').onclick = () => {
+        const val = norm(document.getElementById('ans6').value);
+        if (val === 'плеханова 30') {
+          setStage(7);
+        } else {
+          localTries++;
+          if (localTries >= 3) {
+            localTries = 0;
+            applyPenalty('btn6', fb, 'Не тот адрес!');
+          } else {
+            registerError(fb, 'Неверно! Вспоминай улицу и номер дома (проверь на карте/панораме, если забыла номер).');
+          }
+        }
+      };
+
+      app.appendChild(setupHint('Улица начинается на букву П... Плеханова, а номер дома — круглый десяток (30).', 75));
+    }
+
+    // 7. FAKE PIN + FINAL KEY FROM NIKITA
+    function renderStage7EinsteinAndTroll(app) {
+      app.innerHTML = `
+        <h2>Уровень 7. Финальный замок</h2>
+        <p>Система восстановления ВК-2015 запрашивает <b>PIN-код</b> от твоего телефона:</p>
+
+        <div class="input-group">
+          <input type="text" id="pin7" placeholder="Введи PIN-код" maxlength="30" />
+          <button id="checkPinBtn" type="button">Проверить PIN</button>
+        </div>
+        <div class="feedback" id="fbPin"></div>
+
+        <div id="trollBlock" style="display:none; margin-top:20px; padding-top:16px; border-top:1px solid #2b3a5c;">
+          <p><b>Последний шаг:</b> ключ доступа хранится лично у <b>Блонди</b>.</p>
+          <p style="font-size:14px;">Скопируй этот текст, отправь его Блонди в личку, дождись пароля и введи его ниже:</p>
+          <div class="quote-box" id="oathText" style="color:#fff;">Официально подтверждаю: я сегодня стала ещё старше, красивее и чуть-чуть вреднее. Желаю себе в этом году не теряться, не опаздывать и стальных нервов на твои загадки. Выдай пароль, пожалуйста 🙏</div>
+          <button id="copyOathBtn" type="button" class="btn-ghost" style="margin-bottom:10px;">📋 Скопировать текст</button>
+          <div class="input-group">
+            <input type="text" id="ans7" placeholder="Введи пароль..." />
+            <button id="btn7" class="btn-pink">Открыть архив!</button>
+          </div>
+          <div class="feedback" id="fb7"></div>
+        </div>
+      `;
+
+      document.getElementById('checkPinBtn').onclick = () => {
+        const pin = document.getElementById('pin7').value.trim();
+        const fbPin = document.getElementById('fbPin');
+        if (!pin) {
+          fbPin.className = 'feedback err';
+          fbPin.textContent = 'Ну хоть что-нибудь введи!';
+          return;
+        }
+        fbPin.className = 'feedback ok';
+        fbPin.textContent = `PIN «${pin}» принят! Ладно, правильного ответа тут не было. Открыт последний шаг:`;
+        document.getElementById('trollBlock').style.display = 'block';
+      };
+
+      document.getElementById('copyOathBtn').onclick = () => {
+        const text = document.getElementById('oathText').textContent;
+        navigator.clipboard?.writeText(text);
+        document.getElementById('copyOathBtn').textContent = '✅ Скопировано! Отправляй Блонди';
+      };
+
+      document.getElementById('btn7').onclick = () => {
+        const val = norm(document.getElementById('ans7').value);
+        if (val === 'лучшей подруге') {
+          setStage(8);
+        } else {
+          registerError(document.getElementById('fb7'), 'Неверный пароль! Пиши Блонди и запрашивай настоящий.');
+        }
+      };
+    }
+
+    // 8. FINALE
+    function renderFinale(app) {
+      const totalSec = state.startTime && state.endTime
+        ? Math.max(1, Math.round((state.endTime - state.startTime) / 1000))
+        : 0;
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const timeStr = mins > 0 ? `${mins}м ${secs}с` : `${secs}с`;
+
+      app.innerHTML = `
+        <h1 style="text-align:center;color:var(--accent-2);">🎂 АРХИВ ВЗЛОМАН! С 25-ЛЕТИЕМ, ПАНДА!</h1>
+        <p style="text-align:center;">Панда, ты прошла все ловушки, шифры, карты и клятвы! Старый аккаунт ВК-2015 официально прощён и сдан в музей.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val">${timeStr}</div>
+            <div class="stat-lbl">Время прохождения</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${state.errors}</div>
+            <div class="stat-lbl">Ошибок сделано</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${state.hintsUsed}</div>
+            <div class="stat-lbl">Подсказок взято</div>
+          </div>
+        </div>
+
+        <div class="quote-box" style="border-left-color:var(--accent);text-align:center;">
+          <b>От Блонди:</b><br>
+          Доступ к твоим 25 годам официально взломан! PIN от телефона я так и не запомнил, но главное — ты сама только что расписалась, что стала старше, красивее и чуть-чуть вреднее. Желаю, чтобы жизнь была яркой, как «Мальчики краше цветов», нервы — крепче всех ловушек этого квеста, а поводы для смеха находились сами в компании хороших людей. И больше не теряйся и береги себя!
+        </div>
+
+        <div class="postcard-wrap">
+          <a href="https://kartinki-life.ru/crd/otkrytka-na-ubiley-25-let-otkrytka-na-25-let-devushke-cifry-i-rozovaya-tuflya" target="_blank">
+            <img src="https://kartinki-life.ru/articles/2025/10/30/29694ed5-b6ba-4545-bbde-0390190407c1.jpg" alt="С 25-летием!" />
+          </a>
+        </div>
+      `;
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff4d8d', '#00e5a3', '#5c9ce6', '#ffb020', '#ffffff'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        vy: 2 + Math.random() * 4,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI,
+        vr: -0.1 + Math.random() * 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > canvas.height) p.y = -20;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 360) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    render();
+  </script>
+</body>
+</html>
